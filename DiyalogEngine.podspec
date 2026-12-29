@@ -8,7 +8,7 @@
 
 Pod::Spec.new do |s|
   s.name             = 'DiyalogEngine'
-  s.version          = '5.15.0'
+  s.version          = '5.16.0'
   s.summary          = 'DiyalogEngine iOS SDK for intergration DiyalogEngine Messaging to your apps.'
 
   s.homepage         = 'https://github.com/diyalog-im/DiyalogEngine'
@@ -18,11 +18,11 @@ Pod::Spec.new do |s|
   s.public_header_files = "DiyalogEngine/DiyalogEngine.framework/Headers/*.h"
   s.source_files     = "DiyalogEngine/DiyalogEngine.framework/Headers/*.h"
 
-  s.ios.deployment_target = '10.0'
+  s.ios.deployment_target = '14.0'
 
   s.prepare_command = <<-CMD
       echo 'fetching DiyalogEngine.xcframework'
-      curl -OL 'https://diyalog.im/releases/DiyalogEngine/5.15.0/DiyalogEngine.zip'
+      curl -OL 'https://diyalog.im/releases/DiyalogEngine/5.16.0/DiyalogEngine.zip'
       rm -fr 'DiyalogEngine.framework'
       rm -fr 'DiyalogEngine.xcframework'
       echo 'unzipping DiyalogEngine.xcframework'

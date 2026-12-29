@@ -14,32 +14,22 @@ Simply add the following line to your Podfile by updating \<version no> to the d
 pod 'DiyalogEngine', :git => 'https://github.com/diyalog-im/DiyalogEngine.git', :tag => '<version no>'
 ```
 
-DiyalogEngine also needs following frameworks. Therefore, you will need to add them to your podfile.
+DiyalogEngine also needs WebRTC. Add it to your Podfile as well:
 
 ```ruby
-pod 'j2objc', :git => 'https://github.com/diyalog-im/j2objc.git', :tag => '1.0.2'
-pod 'WebRTC', :git => 'https://github.com/diyalog-im/WebRTC.git', :tag => '1.1.2940'
+pod 'WebRTC', :git => 'https://github.com/diyalog-im/WebRTC.git', :tag => '156.8078.0'
 ```
 
-When adding this frameworks to your podfile. You need add following post script at the ned of podfile. please do not forget to change <Your-Targer-Name> with your real target name.
+DiyalogEngine 5.16.0 and later require iOS 14.0 or above.
 
-```ruby
-post_install do |installer|
-    installer.pods_project.targets.each do |target|
-    if target.name == "Pods-<“Your-Target-Name>
-        target.build_configurations.each do |config|
-        xcconfig_path = config.base_configuration_reference.real_path
-        xcconfig = File.read(xcconfig_path)
-        xcconfig.sub!('-framework "j2objc"', '')
+### Upgrading from 5.15 or earlier
 
-        File.open(xcconfig_path, "w") do |file|
-            file << xcconfig
-        end
-        end
-    end
-    end
-end
-```
+j2objc and opus are now built into DiyalogEngine:
+
+1. Remove the `j2objc` and `opus` pods from your Podfile, and the `post_install` script you added for j2objc.
+2. Set the WebRTC tag to `156.8078.0`.
+3. Delete `import j2objc` lines and any `j2objc.` type prefixes from your code.
+4. Run `pod install`, then Product → Clean Build Folder in Xcode.
 
 ## Author
 
